@@ -27,18 +27,11 @@ The initial research included [Linear](https://linear.app/), [Samsara](https://w
 
 ## Form and backend status
 
-**No backend is configured. No data is sent, persisted or collected.** The form validates a local preview only and never reports successful signup. There are no secrets or runtime environment variables. `.env.example` records this deliberately disabled state. Form entries and fictional demo state are held in page memory, discarded on reload, and never written to browser storage. Do not enter client evidence, vessel identifiers or real confidential material. Test with synthetic `example.test` emails only.
+The early-access form in `src/Shared.tsx` sends a URL-encoded POST to the configured n8n test webhook. Select **Listen for test event** on the POST Webhook node, then submit sample details. If you restrict Allowed Origins (CORS), include the exact website origin. For local development this is usually `http://127.0.0.1:5173`.
 
-The brief permits a disabled preview when no backend is available. Connecting a backend is a launch dependency, not an existing feature. Before enabling submission:
+The Webhook node receives the fields under `body`. In a connected email node, set the team inbox as the recipient and insert fields such as `{{ $json.body.name }}`, `{{ $json.body.email }}` and `{{ $json.body.pain }}` into a plain-text message. The optional pilot-contact preference is sent as the string `true` or `false`. Configure the recipient and email credentials in n8n.
 
-1. Configure an actual server endpoint and private database or reputable form service. Never place service credentials in `VITE_*` variables or browser code.
-2. Validate allowed role, survey type, time range, numeric report volume, email and length limits server-side. Trim values and normalize email before applying a unique constraint; define the deduplication response without revealing other users' data.
-3. Store UUID, UTC created time, explicit consent, source, sanitized UTM fields and referrer. Add per-client rate limits, request-size limits, a honeypot check and abuse monitoring at the server boundary.
-4. Deny public lead reads and updates. Use authenticated server-side admin access for CSV export; no browser lead list. Establish deletion and retention procedures.
-5. Add operator identity, a real contact route and an accurate privacy/retention policy. Decide applicable consent requirements with the operator. Keep marketing consent optional and separate.
-6. Replace the preview action with real loading/error/success states. Only claim success after confirmed persistence. Handle retries and duplicates idempotently. Add endpoint tests for validation, persistence failures, duplicate email, rate limiting and access isolation.
-
-There is no authenticated export procedure yet because no lead store exists. Once configured, document the actual provider's private dashboard or authenticated export endpoint here. No email, subscription, scheduling or payment flow is configured.
+The browser confirms receipt when the webhook returns a successful HTTP status. Check the n8n execution and recipient inbox to verify the email step. An unconfirmed submission keeps the form entries available. Before launching, publish the workflow, replace the test URL with its production URL, and verify it from the deployed website.
 
 ## Analytics
 
@@ -51,7 +44,7 @@ npx playwright install chromium
 npm test
 ```
 
-Tests exercise widths 360/390/768/1024/1440, overflow, JS errors, navigation, keyboard entry, reduced motion, the no-WebGL scene, FAQ expansion, severity/approval transitions, form validation and preview-only behavior. Desktop and mobile screenshots are written to `qa/`. No real leads are used. Live persistence, duplicate handling and submission analytics cannot be tested until a backend exists. Build checks TypeScript before bundling. No Lighthouse score or real-world speed guarantee is claimed.
+Tests exercise widths 360/390/768/1024/1440, overflow, JS errors, navigation, keyboard entry, reduced motion, the no-WebGL scene, FAQ expansion, severity/approval transitions, form validation and simulated webhook responses. Desktop and mobile screenshots are written to `qa/`. No real leads are used. Live persistence, duplicate handling and submission analytics cannot be tested without a configured lead store. Build checks TypeScript before bundling. No Lighthouse score or real-world speed guarantee is claimed.
 
 ## Prelaunch checklist
 
@@ -74,7 +67,7 @@ npm test
 node scripts/capture.mjs
 ```
 
-The suite includes an automated accessibility scan and interactive walkthrough, gallery, editing and approval checks. Automated coverage does not certify accessibility. Screenshots are in `qa/` and the social image is in `public/og.png`. Live persistence remains unconfigured and untested.
+The suite includes an automated accessibility scan and interactive walkthrough, gallery, editing and approval checks. Automated coverage does not certify accessibility. Screenshots are in `qa/` and the social image is in `public/og.png`. The automated tests intercept the webhook and do not send email.
 
 ## Art and motion
 

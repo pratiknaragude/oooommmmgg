@@ -986,6 +986,12 @@ form {
   font-size: 17px;
   margin: 16px 0 30px;
 }
+.form-fields {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
 .form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

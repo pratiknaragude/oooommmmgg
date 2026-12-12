@@ -79,7 +79,7 @@ test("mobile navigation, keyboard skip link, FAQ, and reduced motion", async ({
     page.getByRole("img", { name: /orange bulk carrier/ }),
   ).toBeVisible();
 });
-test("preview validation never persists or reports a successful lead; analytics omit form text", async ({
+test("the form validates, retains failed submissions and sends all fields to the test webhook", async ({
   page,
 }) => {
   await page.addInitScript(() => {
@@ -88,9 +88,17 @@ test("preview validation never persists or reports a successful lead; analytics 
       (window as any).events.push(e.detail),
     );
   });
+  const requests: URLSearchParams[] = [];
+  await page.route("https://melodic-agouti.pikapod.net/webhook-test/0403d729-8332-4bba-a8bb-205924e46f22", async (route) => {
+    expect(route.request().method()).toBe("POST");
+    requests.push(new URLSearchParams(route.request().postData() ?? ""));
+    await route.fulfill({ status: requests.length === 1 ? 404 : 200, body: "" });
+  });
   await page.goto("/");
   await page.locator(".hero-actions").getByText("Join early access").click();
-  await page.getByRole("button", { name: "Check form preview" }).click();
+  const submit = page.getByRole("button", { name: "Send test response" });
+  await submit.click();
+  expect(requests).toHaveLength(0);
   expect(
     await page
       .locator('input[name="name"]')
@@ -105,10 +113,21 @@ test("preview validation never persists or reports a successful lead; analytics 
   await page.locator('select[name="reportTime"]').selectOption("2–4 hours");
   await page.locator('input[name="reports"]').fill("12");
   await page.locator('textarea[name="pain"]').fill("Test data only");
-  await page.getByRole("button", { name: "Check form preview" }).click();
-  await expect(page.locator(".form-message")).toContainText(
-    "Nothing has been sent or saved",
-  );
+  await submit.click();
+  await expect(page.getByRole("status").filter({hasText: "couldn’t confirm receipt"})).toBeVisible();
+  await expect(page.locator('[name="pain"]')).toHaveValue("Test data only");
+  expect(requests[0].get("consent")).toBe("false");
+  await page.locator('[name="consent"]').check();
+  await submit.click();
+  await expect(page.locator(".form-message")).toHaveText("Your test response was received.");
+  expect(requests).toHaveLength(2);
+  expect(Object.fromEntries(requests[1])).toEqual({
+    name: "Test Surveyor", email: "surveyor@example.test", role: "Independent surveyor",
+    surveyType: "Hatch / bilge", reportTime: "2–4 hours", reports: "12",
+    pain: "Test data only", company: "", country: "", device: "No preference",
+    payment: "No preference", pilot: "Maybe", consent: "true",
+  });
+  await expect(page.locator('[name="email"]')).toHaveValue("");
   const events = await page.evaluate(() => (window as any).events);
   expect(events.map((e: any) => e.event)).toContain("form_error");
   expect(events.map((e: any) => e.event)).toContain("hero_cta_click");

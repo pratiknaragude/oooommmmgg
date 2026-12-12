@@ -151,10 +151,10 @@ function Footer() {
         <details id="privacy" className="wrap">
           <summary>Preview privacy notice</summary>
           <p>
-            The demo and form run in this tab. SurveyLens doesn’t transmit or
-            save your entries or send analytics to an external service.
-            Reloading clears the preview. Please keep vessel and client
-            information private.
+            Sending the early-access form shares your answers and pilot contact
+            preference with our n8n test workflow for email processing. Use
+            sample details while testing. The interactive survey demo and
+            analytics events stay in your browser.
           </p>
         </details>
       </footer>
