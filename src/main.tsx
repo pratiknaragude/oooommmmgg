@@ -8,7 +8,7 @@ import "./enhancements.css";
 const questions = [
   [
     "Can I use SurveyLens today?",
-    "SurveyLens AI is still in development. The walkthrough illustrates the planned workflow, and the example uses fictional data. Pilot registration hasn’t opened yet.",
+    "SurveyLens is still in development. The walkthrough illustrates the planned workflow, and the example uses fictional data. Pilot registration hasn’t opened yet.",
   ],
   [
     "Will I need internet on board?",
@@ -52,12 +52,12 @@ function Audience() {
         />
         <div className="wrap block">
           <h2>
-            Built for dry bulk and commercial cargo surveyors<span>.</span>
+          Built for every kind of marine survey<span>.</span>
           </h2>
           <ul>
-            <li>Hold condition and pre-loading surveys</li>
-            <li>Hatch and bilge inspections</li>
-            <li>Cargo damage assessments</li>
+            <li>Ships, cargo vessels and tankers</li>
+            <li>LNG and LPG vessel inspections</li>
+            <li>Offshore vessels and oil rigs</li>
           </ul>
         </div>
       </section>
@@ -143,7 +143,7 @@ function Footer() {
       <footer>
         <div className="wrap">
           <Brand />
-          <p>SurveyLens AI is in development.</p>
+          <p>SurveyLens is in development.</p>
           <a href="#top">
             Back to top <Arrow direction="up" />
           </a>
@@ -152,7 +152,7 @@ function Footer() {
           <summary>Preview privacy notice</summary>
           <p>
             Sending the early-access form shares your answers and pilot contact
-            preference with our n8n test workflow for email processing. Use
+            preference with our n8n workflow for email processing. Use
             sample details while testing. The interactive survey demo and
             analytics events stay in your browser.
           </p>

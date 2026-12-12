@@ -5,7 +5,7 @@ import { Arrow, Brand } from "./Shared";
 
 const pictures = [
   ["ship", "An orange bulk carrier cutting through charcoal waves"],
-  ["survey", "A surveyor photographing the inside of a cargo hold"],
+  ["survey", "A marine surveyor recording a vessel inspection"],
   ["steel", "Coating loss on a steel frame in the hold"],
 ];
 export function Header() {
@@ -74,7 +74,7 @@ export function Hero({ start }: { start: () => void }) {
     setCurrent(next);
   }
   return (
-    <section ref={passage.section} className="hero" aria-label="SurveyLens AI">
+    <section ref={passage.section} className="hero" aria-label="SurveyLens">
       <div className="scenes" aria-live="polite">
         {seen.map((i) => (
           <div
@@ -114,8 +114,8 @@ export function Hero({ start }: { start: () => void }) {
           </h1>
           <p>
             Turn inspection photos and voice notes into editable marine survey
-            reports. Capture offline, then draft with AI when you’re back
-            online.
+            reports for vessels and offshore sites alike. Capture offline, then
+            draft with AI when you’re back online.
           </p>
           <div className="hero-actions">
             <JellyLink />

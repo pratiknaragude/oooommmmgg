@@ -28,10 +28,10 @@ export function Arrow({ direction = "up-right" }: { direction?: string }) {
 }
 export function Brand() {
   return (
-    <a href="#top" className="brand" aria-label="SurveyLens AI home">
+    <a href="#top" className="brand" aria-label="SurveyLens home">
       <img src="/favicon.svg" width="44" height="40" alt="" />
       <span>
-        SurveyLens <b>AI</b>
+        SurveyLens
       </span>
     </a>
   );
