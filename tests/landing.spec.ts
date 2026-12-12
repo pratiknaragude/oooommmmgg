@@ -89,9 +89,9 @@ test("the form validates, retains failed submissions and sends all fields to the
     );
   });
   const requests: URLSearchParams[] = [];
-  await page.route("https://melodic-agouti.pikapod.net/webhook-test/0403d729-8332-4bba-a8bb-205924e46f22", async (route) => {
+  await page.route("**/api/early-access", async (route) => {
     expect(route.request().method()).toBe("POST");
-    requests.push(new URLSearchParams(route.request().postData() ?? ""));
+    requests.push(new URLSearchParams(Object.entries(route.request().postDataJSON()).map(([key, value]) => [key, String(value)])));
     await route.fulfill({ status: requests.length === 1 ? 404 : 200, body: "" });
   });
   await page.goto("/");

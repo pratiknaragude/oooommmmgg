@@ -1,7 +1,5 @@
 import { useState, type FormEvent } from "react";
 
-const earlyAccessWebhook =
-  "https://melodic-agouti.pikapod.net/webhook-test/0403d729-8332-4bba-a8bb-205924e46f22";
 type EventName =
   | "hero_cta_click"
   | "workflow_view"
@@ -53,18 +51,19 @@ export function EarlyAccess() {
       setMessage("This submission was blocked.");
       return;
     }
-    const body = new URLSearchParams();
+    const body: Record<string, string> = {};
     for (const [key, value] of fields) {
-      if (key !== "website") body.set(key, String(value).trim());
+      if (key !== "website") body[key] = String(value).trim();
     }
-    body.set("consent", String(fields.has("consent")));
+    body.consent = String(fields.has("consent"));
 
     setSending(true);
     setMessage("Sending your test response…");
     try {
-      const response = await fetch(earlyAccessWebhook, {
+      const response = await fetch("/api/early-access", {
         method: "POST",
-        body,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
         credentials: "omit",
         redirect: "error",
         referrerPolicy: "no-referrer",

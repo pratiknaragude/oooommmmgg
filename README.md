@@ -27,11 +27,13 @@ The initial research included [Linear](https://linear.app/), [Samsara](https://w
 
 ## Form and backend status
 
-The early-access form in `src/Shared.tsx` sends a URL-encoded POST to the configured n8n test webhook. Select **Listen for test event** on the POST Webhook node, then submit sample details. If you restrict Allowed Origins (CORS), include the exact website origin. For local development this is usually `http://127.0.0.1:5173`.
+The form sends JSON to the Vercel serverless endpoint at `/api/early-access`. The endpoint reads the private `N8N_WEBHOOK_URL` setting and forwards the accepted fields to n8n. The webhook URL is not included in browser code. Add `N8N_WEBHOOK_URL` to Vercel Project Settings → Environment Variables, using the production webhook URL you supplied. Set its environment to Production (and Preview if needed), then redeploy. Optionally set `SITE_ORIGIN` to the exact production origin, such as `https://example.com`, to reject submissions from other origins. Do not prefix either variable with `VITE_`.
 
-The Webhook node receives the fields under `body`. In a connected email node, set the team inbox as the recipient and insert fields such as `{{ $json.body.name }}`, `{{ $json.body.email }}` and `{{ $json.body.pain }}` into a plain-text message. The optional pilot-contact preference is sent as the string `true` or `false`. Configure the recipient and email credentials in n8n.
+For local Vercel development, create a local `.env.local` with `N8N_WEBHOOK_URL` and run `npx vercel dev`. Do not commit `.env.local`.
 
-The browser confirms receipt when the webhook returns a successful HTTP status. Check the n8n execution and recipient inbox to verify the email step. An unconfirmed submission keeps the form entries available. Before launching, publish the workflow, replace the test URL with its production URL, and verify it from the deployed website.
+The n8n Webhook node receives the JSON fields at the top level. In a connected email node, set the team inbox as the recipient and insert fields such as `{{ $json.name }}`, `{{ $json.email }}` and `{{ $json.pain }}` into a plain-text message. The optional pilot-contact preference is sent as the string `true` or `false`. Configure the recipient and email credentials in n8n.
+
+The browser confirms receipt after the server forwards to the webhook with a successful HTTP status. Check the n8n execution and recipient inbox to verify the email step. An unconfirmed submission keeps the form entries available.
 
 ## Analytics
 
@@ -44,7 +46,7 @@ npx playwright install chromium
 npm test
 ```
 
-Tests exercise widths 360/390/768/1024/1440, overflow, JS errors, navigation, keyboard entry, reduced motion, the no-WebGL scene, FAQ expansion, severity/approval transitions, form validation and simulated webhook responses. Desktop and mobile screenshots are written to `qa/`. No real leads are used. Live persistence, duplicate handling and submission analytics cannot be tested without a configured lead store. Build checks TypeScript before bundling. No Lighthouse score or real-world speed guarantee is claimed.
+Tests exercise widths 360/390/768/1024/1440, overflow, JS errors, navigation, keyboard entry, reduced motion, the no-WebGL scene, FAQ expansion, severity/approval transitions, form validation and simulated webhook responses. Desktop and mobile screenshots are written to `qa/`. Tests intercept the local API route and do not send emails.
 
 ## Prelaunch checklist
 
