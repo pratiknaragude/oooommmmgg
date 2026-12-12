@@ -480,6 +480,15 @@ h1 em {
 .demo-header p {
   align-self: center;
 }
+.problem .problem-highlight {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration-line: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 8px;
+  text-decoration-skip-ink: none;
+}
 .problem h2,
 .outcome h2,
 .hardware h2,

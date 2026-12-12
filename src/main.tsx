@@ -33,7 +33,7 @@ function Problem() {
       <h2>
         Your inspection shouldn’t happen twice<span>.</span>
       </h2>
-      <p>
+      <p className="problem-highlight">
         Back at your desk, you’re sorting hundreds of photos, matching them to
         scattered notes and rebuilding the same report template. We’re
         developing SurveyLens to bring that work together.
