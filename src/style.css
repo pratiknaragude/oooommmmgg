@@ -164,21 +164,12 @@ h4 {
   background: var(--accent);
   color: #101010;
 }
-.primary:hover {
-  background: #ff8048;
-}
 .dark {
   background: #111;
   color: #fff;
 }
 .dark:hover {
   background: #393939;
-}
-.btn:hover .up-right {
-  translate: 2px -2px;
-}
-.btn:hover .right {
-  translate: 3px 0;
 }
 .btn:disabled {
   opacity: 0.55;

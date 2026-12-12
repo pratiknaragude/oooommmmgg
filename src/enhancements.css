@@ -33,6 +33,24 @@
   transition: opacity 0.95s ease;
   pointer-events: none;
 }
+.scene.ship::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.13;
+  background: repeating-linear-gradient(
+    164deg,
+    transparent 0 42px,
+    rgb(240 241 237 / 12%) 44px,
+    transparent 47px 94px
+  );
+  background-size: 100% 200%;
+  animation: water-surface 16s linear infinite;
+}
+@keyframes water-surface {
+  to { background-position: 0 100%; }
+}
 .scene.ship .playing-frame {
   opacity: 1;
 }
@@ -54,31 +72,20 @@
   border-radius: 100px;
   flex-shrink: 0;
 }
-.jelly-skin {
-  position: relative;
-  isolation: isolate;
-  backface-visibility: hidden;
-}
-.jelly-skin:before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    ellipse at var(--bubble-x, 50%) var(--bubble-y, 50%),
-    #fff9,
-    transparent 62%
-  );
-  opacity: var(--bubble-opacity, 0);
-  z-index: -1;
-  transition: opacity 0.18s;
-}
 .nav-jelly:hover .nav-btn,
 .nav-jelly:focus-visible .nav-btn {
   background: var(--accent);
 }
-.jelly-link:hover .arrow {
-  translate: 2px -2px;
+.hero-actions .hero-jelly .btn,
+.hero-actions .hero-jelly:hover .btn,
+.hero-actions .hero-jelly:focus-visible .btn {
+  transform: none;
+  translate: none;
+  border-radius: 50px;
+  filter: none;
+}
+.hero-actions .hero-jelly .arrow {
+  transition: none;
 }
 .media-step img {
   object-position: center;
@@ -246,7 +253,6 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .jelly-skin,
   .jelly-link:hover .arrow {
     transform: none !important;
     translate: none;
@@ -254,6 +260,22 @@
   .passage {
     display: none;
   }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene.ship::after {
+    animation: none;
+  }
+}
+.hero-actions .hero-jelly .btn,
+.hero-actions .hero-jelly:hover .btn,
+.hero-actions .hero-jelly:focus-visible .btn {
+  transform: none;
+  translate: none;
+  border-radius: 50px;
+  filter: none;
+}
+.nav-jelly:hover .nav-btn {
+  color: inherit;
 }
 @media (min-width: 350px) and (max-width: 700px) {
   .hero-actions {

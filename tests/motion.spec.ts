@@ -52,7 +52,7 @@ test("reduced motion and save-data do not fetch a clip", async ({
     await page.close();
   }
 });
-test("CTA stretches on approach and leaves the link position intact", async ({
+test("early-access CTA remains still when the pointer approaches", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -62,23 +62,11 @@ test("CTA stretches on approach and leaves the link position intact", async ({
   await page.evaluate(() => document.fonts.ready);
   const rect = (await link.boundingBox())!;
   await page.mouse.move(rect.x + rect.width + 13, rect.y + rect.height / 2);
-  await expect
-    .poll(() =>
-      link
-        .locator(".jelly-skin")
-        .evaluate((el) => getComputedStyle(el).transform),
-    )
-    .not.toBe("none");
+  const skin = link.locator(".btn");
+  await expect(skin).toHaveCSS("border-radius", "50px");
   const next = (await link.boundingBox())!;
   expect(Math.abs(next.x - rect.x)).toBeLessThan(1);
-  await page.mouse.move(4, 4);
-  await expect
-    .poll(() =>
-      link
-        .locator(".jelly-skin")
-        .evaluate((el) => getComputedStyle(el).transform),
-    )
-    .toBe("none");
+  await expect(skin).toHaveCSS("transform", "none");
   await link.focus();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/#early-access/);
