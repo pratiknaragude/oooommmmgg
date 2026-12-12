@@ -23,7 +23,7 @@
   font-display: swap;
 }
 :root {
-  font-family: DM, Arial, sans-serif;
+  font-family: "DM Sans", Arial, sans-serif;
   --accent: #ff621f;
   --gray: #efefed;
   --ink: #121212;
@@ -102,7 +102,7 @@ h2,
 h3,
 h4,
 .brand {
-  font-family: Archivo, Arial, sans-serif;
+  font-family: "DM Sans", Arial, sans-serif;
   font-weight: 660;
   letter-spacing: -0.041em;
   word-spacing: 0.025em;
@@ -149,7 +149,8 @@ h4 {
   justify-content: center;
   align-items: center;
   gap: 26px;
-  font-weight: 650;
+  font-family: "DM Sans", Arial, sans-serif;
+  font-weight: 700;
   letter-spacing: -0.025em;
   min-height: 58px;
   border-radius: 50px;

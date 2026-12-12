@@ -1,23 +1,15 @@
-@font-face {
-  font-family: Barlow Display;
-  src: url("@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2")
-    format("woff2");
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-}
 .hero h1 {
-  font-family: "Barlow Display", "Arial Narrow", sans-serif;
-  font-size: clamp(84px, min(8.45vw, 16vh), 158px);
-  font-weight: 700;
-  font-stretch: normal;
-  line-height: 0.91;
-  letter-spacing: -0.026em;
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: clamp(76px, min(8.2vw, 15vh), 148px);
+  font-weight: 750;
+  font-stretch: 96%;
+  line-height: 0.92;
+  letter-spacing: -0.075em;
   word-spacing: normal;
 }
 .hero h1 em {
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 400;
+  font-family: "DM Sans", Arial, sans-serif;
+  font-weight: 500;
   font-style: italic;
   letter-spacing: -0.071em;
   font-size: 0.93em;
