@@ -1,0 +1,47 @@
+{
+  "conditions": "Local production builds, Chrome, 1440×900, fresh context, cache off, 60ms latency, 8 Mbps download. Three alternating runs per version.",
+  "records": [
+    {
+      "version": "previous",
+      "lcpMs": 1980,
+      "loadMs": 825,
+      "bytesByLoad": 397803,
+      "videoStartMs": 0
+    },
+    {
+      "version": "current",
+      "lcpMs": 1228,
+      "loadMs": 468,
+      "bytesByLoad": 248048,
+      "videoStartMs": 0
+    },
+    {
+      "version": "current",
+      "lcpMs": 936,
+      "loadMs": 410,
+      "bytesByLoad": 84070,
+      "videoStartMs": 0
+    },
+    {
+      "version": "previous",
+      "lcpMs": 1328,
+      "loadMs": 647,
+      "bytesByLoad": 81315,
+      "videoStartMs": 0
+    },
+    {
+      "version": "previous",
+      "lcpMs": 1220,
+      "loadMs": 399,
+      "bytesByLoad": 81315,
+      "videoStartMs": 0
+    },
+    {
+      "version": "current",
+      "lcpMs": 804,
+      "loadMs": 387,
+      "bytesByLoad": 84070,
+      "videoStartMs": 0
+    }
+  ]
+}

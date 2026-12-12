@@ -1,0 +1,232 @@
+import { useState } from "react";
+type EventName =
+  | "hero_cta_click"
+  | "workflow_view"
+  | "demo_interact"
+  | "form_start"
+  | "form_error";
+export function track(name: EventName) {
+  window.dispatchEvent(
+    new CustomEvent("surveylens:analytics", { detail: { event: name } }),
+  );
+}
+
+export function Arrow({ direction = "up-right" }: { direction?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={"arrow " + direction}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+    >
+      <path d="M3 12h17M12 4l8 8-8 8" />
+    </svg>
+  );
+}
+export function Brand() {
+  return (
+    <a href="#top" className="brand" aria-label="SurveyLens AI home">
+      <img src="/favicon.svg" width="44" height="40" alt="" />
+      <span>
+        SurveyLens <b>AI</b>
+      </span>
+    </a>
+  );
+}
+export function EarlyAccess() {
+  const [message, setMessage] = useState(""),
+    [started, setStarted] = useState(false);
+  return (
+    <section className="early section" id="early-access">
+      <div className="early-copy">
+        <h2>
+          Help build the reporting tool you actually need<span>.</span>
+        </h2>
+        <p>
+          We’re developing SurveyLens with marine surveyors in mind. What would
+          make the biggest difference to your next report?
+        </p>
+      </div>
+      <form
+        onChange={() => setMessage("")}
+        onFocus={() => {
+          if (!started) {
+            track("form_start");
+            setStarted(true);
+          }
+        }}
+        onInvalid={() => track("form_error")}
+        onSubmit={(e) => {
+          e.preventDefault();
+          setMessage(
+            "The form is complete. Nothing has been sent or saved in this preview.",
+          );
+        }}
+      >
+        <h3>Early access</h3>
+        <p className="form-intro">
+          This is a preview. You can try the form, but we aren’t accepting
+          signups yet.
+        </p>
+        <div className="form-grid">
+          <label>
+            Full name *
+            <input
+              name="name"
+              pattern=".*\S.*"
+              autoComplete="name"
+              required
+              maxLength={100}
+              placeholder="Alex Morgan"
+            />
+          </label>
+          <label>
+            Professional email *
+            <input
+              name="email"
+              autoComplete="email"
+              type="email"
+              required
+              maxLength={254}
+              placeholder="alex@yourcompany.com"
+            />
+          </label>
+          <label>
+            Your role *
+            <select name="role" required defaultValue="">
+              <option value="" disabled>
+                Select your role
+              </option>
+              {[
+                "Independent surveyor",
+                "Firm owner / manager",
+                "Employed surveyor",
+                "Maritime officer",
+                "Other",
+              ].map((x) => (
+                <option key={x}>{x}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Survey type *
+            <select name="surveyType" required defaultValue="">
+              <option value="" disabled>
+                Select survey type
+              </option>
+              {[
+                "Cargo hold condition / pre-loading",
+                "Hatch / bilge",
+                "Cargo damage",
+                "Other commercial marine survey",
+              ].map((x) => (
+                <option key={x}>{x}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Report preparation time *
+            <select name="reportTime" required defaultValue="">
+              <option value="" disabled>
+                Time per report
+              </option>
+              {[
+                "Less than 2 hours",
+                "2–4 hours",
+                "4–8 hours",
+                "More than 8 hours",
+              ].map((x) => (
+                <option key={x}>{x}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Reports per month *
+            <input
+              name="reports"
+              type="number"
+              min="0"
+              max="10000"
+              required
+              placeholder="e.g. 12"
+            />
+          </label>
+          <label className="full">
+            Your biggest reporting pain point *
+            <textarea
+              name="pain"
+              required
+              maxLength={500}
+              rows={2}
+              placeholder="What takes time away from your next survey?"
+            />
+          </label>
+        </div>
+        <details className="optional">
+          <summary>
+            A little more about you <span>Optional +</span>
+          </summary>
+          <div className="form-grid">
+            <label>
+              Company
+              <input name="company" maxLength={150} />
+            </label>
+            <label>
+              Country
+              <input name="country" maxLength={100} />
+            </label>
+            <label>
+              Preferred device
+              <select name="device">
+                <option>No preference</option>
+                <option>Existing camera</option>
+                <option>Phone</option>
+                <option>Future wearable</option>
+              </select>
+            </label>
+            <label>
+              Payment preference
+              <select name="payment">
+                <option>No preference</option>
+                <option>Per report</option>
+                <option>Monthly subscription</option>
+                <option>Company license</option>
+              </select>
+            </label>
+            <label>
+              Interested in a pilot?
+              <select name="pilot">
+                <option>Maybe</option>
+                <option>Yes</option>
+                <option>No</option>
+              </select>
+            </label>
+          </div>
+        </details>
+        <label className="consent">
+          <input type="checkbox" name="consent" /> I’d like to be contacted
+          about a future pilot (optional).
+        </label>
+        <input
+          className="honeypot"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+        />
+        <button className="btn dark form-submit" type="submit">
+          Check form preview <Arrow />
+        </button>
+        <p className="privacy-note">
+          Please leave out vessel names and client details. Nothing you enter
+          here is sent or saved.
+        </p>
+        <p className="form-message" role="status">
+          {message}
+        </p>
+      </form>
+    </section>
+  );
+}
