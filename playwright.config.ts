@@ -5,6 +5,7 @@ export default defineConfig({
     baseURL: "http://127.0.0.1:5173",
     browserName: "chromium",
     channel: process.env.PLAYWRIGHT_CHANNEL || undefined,
+    launchOptions: process.env.PLAYWRIGHT_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH } : undefined,
   },
   webServer: {
     command: "npm run dev -- --port 5173",

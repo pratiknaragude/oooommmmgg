@@ -1,37 +1,34 @@
 import { useEffect, useRef, useState } from "react";
 
-/** Attach no video URL until the poster is painted, the page is loaded and the hero is visible. */
+/** Keep the poster visible until the clip plays. Respect data and motion preferences. */
 export function usePassage(active: boolean) {
-  const section = useRef<HTMLElement>(null),
-    video = useRef<HTMLVideoElement>(null);
-  const [ready, setReady] = useState(false),
-    [paused, setPaused] = useState(false);
+  const section = useRef<HTMLElement>(null), video = useRef<HTMLVideoElement>(null);
+  const manuallyPaused = useRef(false);
+  const toggleAction = useRef<() => void>(() => {});
+  const [ready, setReady] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [available, setAvailable] = useState(false);
+
   useEffect(() => {
-    const el = video.current,
-      hero = section.current;
+    const el = video.current, hero = section.current;
     if (!el || !hero) return;
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    const network = (
-      navigator as Navigator & {
-        connection?: EventTarget & {
-          saveData?: boolean;
-          effectiveType?: string;
-        };
-      }
-    ).connection;
-    let visible = false,
-      allowedByLoad = false,
-      gone = false,
-      idle = 0,
-      frame = 0,
-      timer = 0;
-    const blocked = () =>
-      motion.matches ||
-      network?.saveData ||
+    const mobile = matchMedia("(max-width: 700px)");
+    const network = (navigator as Navigator & {
+      connection?: EventTarget & { saveData?: boolean; effectiveType?: string };
+    }).connection;
+    let visible = false, loaded = false, gone = false, frame = 0;
+    const blocked = () => motion.matches || network?.saveData ||
       /^(slow-2g|2g)$/.test(network?.effectiveType || "");
-    function sync() {
-      if (!el || gone) return;
-      if (blocked()) {
+    el.defaultMuted = true;
+    el.muted = true;
+    el.playsInline = true;
+
+    function sync(userGesture = false) {
+      if (gone || !el) return;
+      const allowed = !blocked();
+      setAvailable(allowed);
+      if (!allowed) {
         el.pause();
         if (el.hasAttribute("src")) {
           el.removeAttribute("src");
@@ -40,70 +37,74 @@ export function usePassage(active: boolean) {
         setReady(false);
         return;
       }
-      if (!visible || !active || document.hidden || paused || !allowedByLoad) {
+      if (!active || !visible || document.hidden || manuallyPaused.current || (!loaded && !userGesture)) {
         el.pause();
         return;
       }
-      if (!el.hasAttribute("src"))
-        el.src = innerWidth <= 700 ? "/passage-mobile.mp4" : "/passage.mp4";
-      el.play().catch(() => {
-        /* Autoplay may be disabled. The still remains visible. */
+      const src = mobile.matches ? "/passage-mobile.mp4" : "/passage.mp4";
+      if (el.getAttribute("src") !== src || el.error) {
+        setReady(false);
+        el.src = src;
+        if (el.error) el.load();
+      }
+      // A mobile browser may reject autoplay in low-power mode. The explicit
+      // Play action retries synchronously with a genuine user gesture.
+      const attempt = el.play();
+      attempt?.catch((error: DOMException) => {
+        if (gone || error.name === "AbortError") return;
+        setReady(false);
+        manuallyPaused.current = true;
+        setPaused(true);
       });
     }
-    function loaded() {
-      // Give the hero's focus and type entrances their first paint before attaching media.
-      const poster = hero?.querySelector<HTMLImageElement>(".ship img");
-      Promise.all([
-        poster?.decode().catch(() => {}),
-        document.fonts.ready,
-      ]).then(() => {
-        if (gone) return;
+    function afterLoad() {
+      // Attach after a paint, not after fonts or a long idle timeout.
+      frame = requestAnimationFrame(() => {
         frame = requestAnimationFrame(() => {
-          frame = requestAnimationFrame(() => {
-            timer = window.setTimeout(() => {
-              const go = () => {
-                allowedByLoad = true;
-                sync();
-              };
-              if ("requestIdleCallback" in window)
-                idle = window.requestIdleCallback(go, { timeout: 1300 });
-              else go();
-            }, 600);
-          });
+          loaded = true;
+          sync();
         });
       });
     }
-    const onPlaying = () => setReady(true);
-    const onError = () => setReady(false);
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        visible = entry.isIntersecting;
-        sync();
-      },
-      { threshold: 0.04 },
-    );
+    function refresh() { sync(); }
+    function onPlaying() { setReady(true); }
+    function onError() {
+      setReady(false);
+      manuallyPaused.current = true;
+      setPaused(true);
+    }
+    toggleAction.current = () => {
+      if (!el || blocked()) return;
+      manuallyPaused.current = !manuallyPaused.current;
+      setPaused(manuallyPaused.current);
+      sync(true);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }, { threshold: 0.04 });
     observer.observe(hero);
     el.addEventListener("playing", onPlaying);
     el.addEventListener("error", onError);
-    document.addEventListener("visibilitychange", sync);
-    motion.addEventListener("change", sync);
-    network?.addEventListener("change", sync);
-    if (document.readyState === "complete") loaded();
-    else window.addEventListener("load", loaded, { once: true });
+    document.addEventListener("visibilitychange", refresh);
+    motion.addEventListener("change", refresh);
+    mobile.addEventListener("change", refresh);
+    network?.addEventListener("change", refresh);
+    if (document.readyState === "complete") afterLoad();
+    else window.addEventListener("load", afterLoad, { once: true });
     return () => {
       gone = true;
       el.pause();
       observer.disconnect();
       cancelAnimationFrame(frame);
-      clearTimeout(timer);
-      if (idle) window.cancelIdleCallback(idle);
-      window.removeEventListener("load", loaded);
+      window.removeEventListener("load", afterLoad);
       el.removeEventListener("playing", onPlaying);
       el.removeEventListener("error", onError);
-      document.removeEventListener("visibilitychange", sync);
-      motion.removeEventListener("change", sync);
-      network?.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", refresh);
+      motion.removeEventListener("change", refresh);
+      mobile.removeEventListener("change", refresh);
+      network?.removeEventListener("change", refresh);
     };
-  }, [active, paused]);
-  return { video, section, ready, paused, toggle: () => setPaused((v) => !v) };
+  }, [active]);
+  return { video, section, ready, available, paused, toggle: () => toggleAction.current() };
 }

@@ -34,9 +34,9 @@ function Problem() {
         Your inspection shouldn’t happen twice<span>.</span>
       </h2>
       <p className="problem-highlight">
-        Back at your desk, you’re sorting hundreds of photos, matching them to
-        scattered notes and rebuilding the same report template. We’re
-        developing SurveyLens to bring that work together.
+        After a survey, matching photos to notes and typing the report takes
+        time. SurveyLens is being designed to do more of that preparation for
+        you, without taking away your professional judgment.
       </p>
     </section>
   );
@@ -52,10 +52,11 @@ function Audience() {
         />
         <div className="wrap block">
           <h2>
-          Built for every kind of marine survey<span>.</span>
+            Designed for marine surveyors<span>.</span>
           </h2>
           <ul>
-            <li>Ships, cargo vessels and tankers</li>
+            <li>Cargo damage, shortage and contamination surveys</li>
+            <li>Discharge supervision and vessel inspections</li>
             <li>LNG and LPG vessel inspections</li>
             <li>Offshore vessels and oil rigs</li>
           </ul>
@@ -99,7 +100,7 @@ function Audience() {
 }
 function Outcome() {
   return (
-    <section className="outcome block">
+    <section className="outcome block" id="benefits">
       <div className="wrap">
         <h2>
           Less time formatting.
@@ -108,13 +109,25 @@ function Outcome() {
         </h2>
         <div>
           <p>
-            Our goal is a first draft in your own template, with the original
-            evidence attached and every finding open to your review.
+            We’re building SurveyLens around the way you already work. The goal
+            is less typing, less sorting and more control over your report.
           </p>
-          <p>
-            In a pilot, we want to test whether a report that might take up to
-            eight hours to prepare could be drafted in 30–45 minutes. Both
-            estimates are unverified.
+          <ul className="benefits">
+            <li>
+              <strong>Your report format.</strong>
+              <span>Start with your existing Word template, not a new one.</span>
+            </li>
+            <li>
+              <strong>Photos and notes together.</strong>
+              <span>Link each finding to the evidence it came from.</span>
+            </li>
+            <li>
+              <strong>You stay in control.</strong>
+              <span>Edit, assess severity and approve before exporting.</span>
+            </li>
+          </ul>
+          <p className="pilot-goal">
+            Pilot target: a reviewable first draft in 30–45 minutes. Not yet measured.
           </p>
         </div>
       </div>
@@ -189,10 +202,10 @@ function App() {
       <Header />
       <main id="main">
         <Hero start={() => setRun((n) => n + 1)} />
+        <Outcome />
         <Problem />
         <Workflow run={run} />
         <Demo />
-        <Outcome />
         <Audience />
         <EarlyAccess />
       </main>

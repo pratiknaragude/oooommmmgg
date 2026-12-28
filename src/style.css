@@ -16,10 +16,18 @@
   font-display: swap;
 }
 @font-face {
-  font-family: DM;
+  font-family: "DM Sans";
   src: url("@fontsource-variable/dm-sans/files/dm-sans-latin-standard-normal.woff2")
     format("woff2");
   font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("@fontsource-variable/dm-sans/files/dm-sans-latin-standard-italic.woff2")
+    format("woff2");
+  font-weight: 100 1000;
+  font-style: italic;
   font-display: swap;
 }
 :root {
@@ -325,7 +333,8 @@ h1 {
 }
 h1 span {
   display: block;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: normal;
   animation: rise 0.85s cubic-bezier(0.16, 0.76, 0.3, 1) both;
 }
 h1 span:nth-child(2) {

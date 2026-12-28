@@ -98,6 +98,7 @@ export function Hero({ start }: { start: () => void }) {
                 loop
                 playsInline
                 preload="none"
+                poster="/ship.webp"
                 disablePictureInPicture
               />
             )}
@@ -106,6 +107,7 @@ export function Hero({ start }: { start: () => void }) {
       </div>
       <div className="hero-inner wrap">
         <div className="intro">
+          <div className="hero-kicker">Marine survey reporting <span aria-hidden="true">·</span> In development</div>
           <h1>
             <span>The survey is done.</span> <span>Your report</span>{" "}
             <span>
@@ -113,9 +115,9 @@ export function Hero({ start }: { start: () => void }) {
             </span>
           </h1>
           <p>
-            Turn inspection photos and voice notes into editable marine survey
-            reports for vessels and offshore sites alike. Capture offline, then
-            draft with AI when you’re back online.
+            Turn inspection photos and voice notes into an editable Word report
+            in your company’s format. Capture offline, then review every
+            finding yourself before sending the report.
           </p>
           <div className="hero-actions">
             <JellyLink />
@@ -136,12 +138,12 @@ export function Hero({ start }: { start: () => void }) {
           </div>
         </div>
         <div className="hero-foot">
-          <a href="#problem" className="explore">
+          <a href="#benefits" className="explore">
             <Arrow direction="down" />
             Scroll to explore
           </a>
           <div className="gallery" role="group" aria-label="Maritime scenes">
-            {current === 0 && passage.ready && (
+            {current === 0 && passage.available && (
               <button
                 className="motion-switch"
                 aria-label={

@@ -104,3 +104,29 @@ test("the workflow has dedicated photographs, readable report pages and distinct
     );
   }
 });
+
+test("mobile uses the smaller clip; blocked autoplay keeps poster and enables retry", async ({ browser }) => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await page.addInitScript(() => {
+    const original = HTMLMediaElement.prototype.play;
+    let first = true;
+    HTMLMediaElement.prototype.play = function() {
+      if (first) {
+        first = false;
+        return Promise.reject(new DOMException("Autoplay disabled", "NotAllowedError"));
+      }
+      return original.call(this);
+    };
+  });
+  await page.goto("/");
+  const video = page.locator("video.passage");
+  await expect(video).toHaveAttribute("src", "/passage-mobile.mp4");
+  await expect(page.getByRole("button", { name: "Play ship animation" })).toBeVisible();
+  await expect(video).not.toHaveClass(/playing-frame/);
+  await expect(page.locator(".ship img")).toBeVisible();
+  await page.getByRole("button", { name: "Play ship animation" }).click();
+  await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.currentTime), { timeout: 12000 }).toBeGreaterThan(0.1);
+  await expect(video).toHaveClass(/playing-frame/);
+  await expect(page.getByRole("button", { name: "Pause ship animation" })).toBeVisible();
+  await page.close();
+});

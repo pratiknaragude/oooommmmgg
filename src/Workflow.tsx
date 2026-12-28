@@ -3,19 +3,19 @@ import { Arrow, track } from "./Shared";
 const steps = [
   [
     "Capture offline",
-    "Take photos and record voice notes on your camera or phone, even deep inside a hold without a signal.",
+    "Take photos and record voice notes even without an internet connection.",
   ],
   [
     "Import the survey",
-    "Back on shore, bring in your evidence from compatible local files, a memory card or USB.",
+    "Back at your desk, import the photos and voice notes from your device or memory card.",
   ],
   [
     "Draft with AI",
-    "Once online, SurveyLens would transcribe your notes, pair them with the photos and draft findings in your company’s format.",
+    "When you’re online, AI turns the notes into text, links them to photos and drafts your findings using your report template.",
   ],
   [
     "Review and export",
-    "Edit the wording and choose the severity yourself. You approve every finding before export to Word or PDF. Both formats are planned.",
+    "Check the photos, edit the wording and choose the severity yourself. Approve the findings before exporting to Word or PDF. These exports are planned.",
   ],
 ];
 const note =

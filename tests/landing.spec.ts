@@ -5,11 +5,21 @@ test("all breakpoints render without overflow; desktop and mobile visual capture
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  for (const width of [360, 390, 768, 1024, 1440]) {
+  for (const width of [320, 360, 390, 430, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    const heading = page.getByRole("heading", { level: 1 });
+    await expect(heading).toBeVisible();
+    await expect(heading).toHaveText("The survey is done. Your report should be too.");
+    await expect.poll(() => heading.evaluate((el) => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const bounds = el.getBoundingClientRect();
+      return Array.from(range.getClientRects()).every(r =>
+        r.left >= bounds.left - 2 && r.right <= bounds.right + 2 &&
+        r.left >= -2 && r.right <= innerWidth + 2);
+    })).toBe(true);
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
@@ -142,7 +152,7 @@ test("gallery and walkthrough work by keyboard and the walkthrough can be paused
   await page.goto("/");
   await page.getByRole("button", { name: "Next scene" }).press("Enter");
   await expect(
-    page.getByRole("img", { name: /surveyor photographing/i }),
+    page.getByRole("img", { name: /surveyor recording a vessel inspection/i }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Previous scene" }).click();
   await expect(page.getByRole("img", { name: /orange bulk/ })).toBeVisible();
@@ -166,4 +176,13 @@ test("gallery and walkthrough work by keyboard and the walkthrough can be paused
   await expect(page.locator(".approved")).toContainText(
     "edited by the surveyor",
   );
+});
+
+test("hero leads with product and benefits, with honest development status", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".hero-kicker")).toContainText("In development");
+  await expect(page.locator(".intro p")).toContainText("editable Word report");
+  await expect(page.locator(".intro p")).toContainText("your company’s format");
+  await expect(page.locator("main > section").nth(1)).toHaveAttribute("id", "benefits");
+  await expect(page.locator("#benefits")).toContainText("Not yet measured");
 });

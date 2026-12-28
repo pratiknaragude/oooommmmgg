@@ -17,9 +17,9 @@ Vite prints the local address. Development uses port 5173 by default. Deploy the
 
 ## Visual design
 
-The hero uses locally hosted Barlow Condensed for the headline, with a serif italic accent. Archivo and DM Sans handle the rest of the page. Eight original photographic-style concept images cover the gallery, offline capture, memory-card import, the sample report, the fictional finding and the surveyor section. They do not depict customers or actual survey evidence.
+The hero uses locally hosted DM Sans, with an italic accent. The page leads with the reporting benefit, existing Word template, evidence links and surveyor review. Eight original photographic-style concept images cover the gallery, offline capture, memory-card import, the sample report, the fictional finding and the surveyor section. They do not depict customers or actual survey evidence.
 
-The static WebP ship poster is preloaded. The eight-second muted MP4 is attached after window load, poster decode, fonts, a paint opportunity and idle time, and only while the hero is visible. Phones get a 768 px version. Reduced motion, Save-Data and slow 2G connections retain the poster. A visitor can pause the loop, and switching scenes, hiding the tab or scrolling away pauses decoding. The ocean and wake are rendered offline. The browser ships no WebGL renderer. On desktop, the two early-access link surfaces react to pointer proximity with a damped spring while their anchor positions stay fixed.
+The static WebP ship poster is preloaded. The eight-second muted MP4 attaches after window load and a paint opportunity, and only while the hero is visible. Phones get a smaller 640 px H.264 Baseline version. If autoplay is denied, the still remains visible and the play control allows a manual retry. Reduced motion, Save-Data and slow 2G connections retain the poster. A visitor can pause the loop, and switching scenes, hiding the tab or scrolling away pauses decoding. The ocean and wake are rendered offline. The browser ships no WebGL renderer. On desktop, the two early-access link surfaces react to pointer proximity with a damped spring while their anchor positions stay fixed.
 
 The four-step walkthrough can be stepped through, paused and replayed. Reduced-motion preferences disable its automatic start from the hero.
 
